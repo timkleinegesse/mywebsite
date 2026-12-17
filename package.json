@@ -1,0 +1,8 @@
+{
+  "name": "sofatrend-website",
+  "private": true,
+  "description": "Statische Website; kein Build noetig. Tests fuer den Planer: npm test",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
