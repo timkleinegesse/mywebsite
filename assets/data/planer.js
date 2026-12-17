@@ -24,7 +24,7 @@
     },
     reihenfolge: ['al', 'o', 'ar', 'lr'],
     /* Sichtholzrahmen: umlaufende Sockelkante (optional) */
-    rahmen: { hoehe: 7, farbe: '#8a6a48' },
+    rahmen: { hoehe: 5, farbe: '#6e5438' },
     /* Fussvarianten: PLATZHALTER */
     fuesse: [
       { slug: 'gleiter', name: 'Gleiter, versenkt', hoehe: 2, farbe: '#2b2622', form: 'gleiter' },

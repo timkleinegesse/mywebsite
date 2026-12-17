@@ -13,6 +13,31 @@ Gestaltung nach den beiden Referenzen des Auftraggebers:
   Statement („Polstermöbel sind unser Handwerk." …), redaktionelle
   Wechselabschnitte
 
+## 3D-Planer (planer.html)
+
+Händler stellen Modena aus seinen Elementen zusammen, drehen das Möbel in 3D,
+wählen Bezug (Stoffkollektion), Sichtholzrahmen und Fuß und senden die Planung
+als Anfrage. Keine Preise. Zustand steht im Link
+(`#modena/al,o,lr/rebel/onyx-169/rahmen/gleiter`), der Button „Planung
+anfragen" befüllt das Kontaktformular (Anliegen „Planungsanfrage").
+
+- `assets/data/planer.js` – Elemente je Modell mit Maßen. **Die Maße sind
+  Platzhalter** und müssen vom Werk bestätigt werden; ebenso die Fußvarianten.
+- `assets/js/planer-modell.js` – reine Logik (Hash, Anordnung, Hinweise),
+  geprüft mit `npm test` (node --test).
+- `assets/js/planer-szene.js` – 3D-Szene mit three.js (lokal gebündelt unter
+  `assets/js/vendor/`, nur auf der Planer-Seite geladen). Elemente entstehen
+  parametrisch aus gerundeten Quadern; echte GLB-Modelle je Element lassen
+  sich später an dieser Stelle einhängen.
+- `assets/js/planer.js` – Oberfläche, Texte DE/EN wie in stoffraum.js.
+- `tests/planer.e2e.mjs` – Rauchtest mit Playwright gegen einen lokalen
+  Server (`node tests/planer.e2e.mjs [screenshot-ordner]`).
+
+Die Seiten `planer.html` und `en/planer.html` wurden von Hand aus
+`stoff-im-raum.html` abgeleitet; der Footer-Link „3D-Planer" steht in allen
+Seiten. Beim nächsten Lauf von `tools/build.py` müssen Footer-Partial,
+Übersetzungstabelle und Sitemap-Erzeugung den Planer kennen.
+
 ## Seiten erzeugen (tools/build.py)
 
 Die Website ist rein statisch, der Hoster braucht keinen Build. Gemeinsame
