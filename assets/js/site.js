@@ -403,10 +403,17 @@
   function initKontaktParams() {
     var params = new URLSearchParams(location.search);
     var anl = document.getElementById('k-anliegen');
-    if (anl && params.get('anliegen') === 'termin') {
-      anl.value = 'Terminvereinbarung';
-      anl.closest('form').scrollIntoView({ block: 'start' });
+    if (!anl) return;
+    var anliegen = params.get('anliegen');
+    if (anliegen === 'termin') anl.value = 'Terminvereinbarung';
+    /* Aus dem 3D-Planer: Anliegen und Nachricht vorbelegen */
+    if (anliegen === 'planung') {
+      anl.value = 'Planungsanfrage';
+      var nachricht = document.getElementById('k-nachricht');
+      var text = params.get('nachricht');
+      if (nachricht && text && !nachricht.value) nachricht.value = text;
     }
+    if (anliegen) anl.closest('form').scrollIntoView({ block: 'start' });
   }
 
   /* ---------------------------------------------------------------- Start */
